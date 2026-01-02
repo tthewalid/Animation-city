@@ -1,0 +1,265 @@
+/* --- SECTION 1 : LE MENU DE NAVIGATION --- */
+
+/* Positionne le bloc du menu en haut à droite de son parent */
+.menu-fixe {
+    position: absolute; 
+    top: 20px;
+    right: 50px;
+}
+
+/* Organise la liste des liens (Accueil, Historique...) sans puces et en ligne */
+.menu-fixe ul {
+    list-style: none; /* Supprime les petits points devant les éléments */
+    display: flex;    /* Aligne les liens horizontalement les uns à côté des autres */
+    margin: 0;
+    padding: 0;
+}
+
+/* Gère l'espacement et les barres de séparation entre les mots du menu */
+.menu-fixe li {
+    border-left: 3px solid #ffffff; /* Crée une petite barre verticale à gauche */
+    padding: 0 8px;   /* Espace intérieur pour que les mots ne se touchent pas */
+}
+
+/* Retire la barre verticale du tout premier lien pour l'esthétique */
+.menu-fixe li:first-child {
+    border-left: none; 
+}
+
+/* Style visuel des liens cliquables (couleur et police) */
+.menu-fixe a {
+    text-decoration: none; /* Retire le soulignement automatique des liens */
+    color: #020201;
+    font-family: 'Jersey 10'; 
+    font-size: 31px;
+}
+
+/* --- SECTION 2 : LES TITRES ET TEXTES --- */
+
+/* Style du titre principal : couleur, centrage et cadre décoratif */
+h1 {
+    color: #66440a; 
+    font-family: 'Jersey 10'; 
+    text-align: center; 
+    border: 5px solid #66440a; /* Dessine un cadre épais tout autour */
+    padding: 10px;             /* Espace entre le texte et le cadre */
+    display: inline-block;     /* Force le cadre à serrer le texte au lieu de prendre toute la largeur */
+}
+
+/* Style des paragraphes pour une lecture confortable */
+p {
+    font-size: 18px; 
+    line-height: 1.6; /* Augmente l'espace entre les lignes de texte */
+}
+
+/* Configuration générale de la page (couleur de fond et marges de sécurité) */
+body {
+    background-color : #F2BC5F;
+    margin-left: 15%;  /* Crée de larges bandes vides à gauche pour centrer le contenu */
+    margin-right: 15%; /* Crée de larges bandes vides à droite pour centrer le contenu */
+    font-family: "Jersey 10", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    text-align: center;
+}
+
+/* Sécurité pour que les images ne sortent jamais de l'écran */
+img {
+    max-width: 100%; 
+    height: auto;
+}
+
+/* --- SECTION 3 : LES TABLEAUX DE DONNÉES --- */
+table {
+    width: 100%; 
+    border-collapse: collapse;
+    margin: 30px 0; 
+    background-color: #fff;
+    font-family: 'Work Sans', sans-serif;
+}
+
+th {
+    background-color: #66440a; 
+    color: white; 
+    padding: 12px; 
+    text-align: left;
+    border-bottom: 2px solid #000;
+}
+
+td {
+    padding: 10px;
+    border: 1px solid #d1d1d1;
+    font-size: 15px;
+    text-align: left; /* Aligne le texte des cellules à gauche */
+}
+
+tr:nth-child(even) {
+    background-color: rgba(102, 68, 10, 0.1); /* L'effet zébré beige */
+}
+
+caption {
+    font-weight: bold;
+    font-size: 1.2em;
+    margin-bottom: 10px;
+    color: #66440a;
+}
+
+/* --- SECTION 4 : LA BANNIÈRE ET LE HAUT DE PAGE --- */
+
+/* Réinitialisation forcée des bordures de la page pour le plein écran */
+body {
+    margin: 0;
+    padding: 0;
+}
+
+/* Conteneur qui englobe toute la zone du haut */
+.header-principal {
+    width: 100%;
+    position: relative;
+}
+
+/* Style de l'image de bannière pour qu'elle soit nette et remplisse l'espace */
+.img-full {
+    width: 100%;
+    height: 350px; 
+    object-fit: cover; /* Coupe l'image intelligemment pour qu'elle ne soit pas déformée */
+    display: block;
+}
+
+/* Barre sombre superposée à l'image contenant le titre et le menu */
+.overlay-bandeau {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    display: flex;
+    /* justify-content garde les éléments aux extrémités sur grand écran */
+    justify-content: space-between; 
+    /* align-items centre verticalement le titre et le menu */
+    align-items: center;
+    
+    /* --- LES CORRECTIONS POUR MOBILE --- */
+    flex-wrap: wrap;    /* Permet au menu de passer en dessous du titre si l'espace manque */
+    gap: 20px;          /* Force un espace de 20px entre le titre et le menu pour qu'ils ne se collent jamais */
+    /* ------------------------------------ */
+    
+    padding: 20px 40px;
+    box-sizing: border-box;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 10;        /* Assure que le menu reste au-dessus des autres éléments */
+}
+
+/* Style du titre spécifique à l'intérieur du bandeau noir */
+.overlay-bandeau h1 {
+    color: #F2BC5F; 
+    font-family: "Jersey 10", sans-serif;
+    border: 2px solid #F2BC5F;
+    padding: 5px 15px;
+    margin: 0;
+}
+
+/* Force les liens du menu en blanc lorsqu'ils sont sur le bandeau noir */
+.overlay-bandeau .menu-fixe a {
+    color: white;
+    font-family: "Jersey 10", sans-serif;
+    text-decoration: none;
+}
+
+/* Aligne le texte des listes classiques à gauche pour la lecture */
+li {
+    text-align: left;
+}
+
+/* Zone de la bannière qui gère le dépassement et la superposition */
+.banniere-conteneur {
+    position: relative; 
+    width: 100%;
+    height: 400px;
+    overflow: hidden; /* Coupe tout ce qui dépasse de la zone de 400px */
+}
+
+/* Redéfinition de l'image pour le conteneur spécifique de bannière */
+.img-full {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Création d'un fondu transparent vers la couleur de fond du site */
+.degrade-fond {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 70%; 
+    background: linear-gradient(to bottom, rgba(242, 188, 95, 0) 0%, #F2BC5F 100%);
+}
+
+/* Assure que le texte du menu reste toujours visible au-dessus du dégradé */
+.overlay-bandeau {
+    position: absolute;
+    top: 0;
+    z-index: 10; 
+    width: 100%;
+}
+
+/* Style automatique pour les images dans le contenu principal (centrage) */
+main img {
+    display: block;
+    margin: 20px auto;
+    max-width: 100%; 
+}
+
+/* --- SECTION 5 : LE FOOTER (CLÔTURE GRAPHIQUE) --- */
+
+.footer-graphique {
+    width: 100%;
+    margin-top: 100px; /* Crée le grand espace vide pour séparer du contenu */
+    position: relative;
+    background-color: #1E1E1E; /* La couleur finale du bas de page */
+}
+
+/* Crée le fondu progressif qui fait la transition */
+.degrade-vers-bas {
+    width: 100%;
+    height: 150px; /* Hauteur de la zone de transition */
+    /* Dégradé allant de la couleur du site vers le gris sombre */
+    background: linear-gradient(to bottom, #F2BC5F 0%, #1E1E1E 100%);
+}
+
+/* Style de la zone de texte tout en bas */
+.contenu-footer {
+    padding: 40px 0;
+    color: #F2BC5F; /* Rappel de la couleur du site pour le texte */
+    text-align: center;
+    font-family: 'Jersey 10', sans-serif;
+}
+
+.contenu-footer p {
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+/* Style pour le nom général du site dans le bandeau */
+.site-title {
+    color: #F2BC5F; /* La couleur jaune/orange */
+    font-family: "Jersey 10", sans-serif;
+    font-size: 2.5em; /* Un peu plus grand pour qu'on le voie bien */
+    font-weight: bold;
+    text-transform: uppercase; /* Met le titre en majuscules */
+    letter-spacing: 2px;
+}
+
+/* Ajustement du bandeau pour bien séparer le Titre à gauche et le Menu à droite */
+.overlay-bandeau {
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    /* Le reste du code .overlay-bandeau ne change pas */
+}
+
+.taille-tres-grande { width: 400px; }
+.taille-grande { width: 350px; }
+.taille-tres-moyenne { width: 300px; }
+.taille-moyenne { width: 250px; }
+.taille-petite { width: 280px; }
+.taille-tres-petite { width: 180px; }
